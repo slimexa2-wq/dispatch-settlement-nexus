@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
 
-for (const forbidden of ['_audit.cjs', 'patch_schema.py', 'plan.md', 'test-wrapper.sh']) {
+for (const forbidden of ['_audit.cjs', 'patch_schema.py', 'plan.md', 'test-wrapper.sh', 'ultra_modules', 'tests/ultra_modules']) {
   if (fs.existsSync(path.join(root, forbidden))) {
     errors.push(`Forbidden root scratch file: ${forbidden}`);
   }

@@ -23,7 +23,7 @@ export interface TierPolicy {
 }
 
 export async function calculateSupplierSettlement(prisma: PrismaClient, supplierId: string, month: string, policy: TierPolicy): Promise<SettlementResult> {
-  const [yearStr, monthStr] = month.split('-');
+  const [yearStr = '', monthStr = ''] = month.split('-');
   const year = parseInt(yearStr, 10);
   const m = parseInt(monthStr, 10);
 
@@ -78,7 +78,7 @@ export async function calculateSupplierSettlement(prisma: PrismaClient, supplier
              if (person.offboardDate && person.offboardDate < tierDate) {
                  // left before reaching this tier
              } else {
-                 dueAmount += policy[tier];
+                 dueAmount += policy[tier] ?? 0;
              }
          }
       }
