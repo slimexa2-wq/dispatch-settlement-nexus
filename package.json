@@ -50,7 +50,8 @@
     "db:bootstrap-internal": "pnpm --filter @xiangneng/api exec tsx ../../scripts/seed-internal-system.mts",
     "db:bootstrap-employee-accounts": "pnpm --filter @xiangneng/api exec tsx ../../scripts/bootstrap-real-employee-accounts.mts",
     "test:internal-startup": "node --test scripts/project-tools/internal-startup-contract.test.mjs",
-    "internal:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-internal-system.ps1"
+    "internal:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-internal-system.ps1",
+    "arch:check": "node scripts/arch-check.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1"
